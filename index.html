@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tekanan Zat Padat — IPA SMP Kelas IX (Fase D • Kurikulum Merdeka)</title>
+    <style>
+        /* =========================================================================
+           1. PALET WARNA FISIKA TEKNIK MODERN
+              Biru Navy/Slate (#0f172a), Biru Baja (#1d4ed8), Aksen Amber (#d97706),
+              Latar Terang Bersih (#f8fafc)
+           ========================================================================= */
+        :root {
+            --navy-950: #020617;
+            --navy-900: #0f172a;
+            --navy-800: #1e293b;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50: #f8fafc;
+
+            --blue-900: #1e3a8a;
+            --blue-800: #1e40af;
+            --blue-700: #1d4ed8;
+            --blue-600: #2563eb;
+            --blue-100: #dbeafe;
+            --blue-50: #eff6ff;
+
+            --amber-900: #78350f;
+            --amber-700: #b45309;
+            --amber-600: #d97706;
+            --amber-500: #f59e0b;
+            --amber-200: #fde68a;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --danger-border: #fecaca;
+
+            --white: #ffffff;
+            --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 4px 18px rgba(15, 23, 42, 0.07);
+            --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.14);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--slate-50);
+            background-image:
+                radial-gradient(circle at 8% 4%, rgba(29, 78, 216, 0.07) 0%, transparent 45%),
+                radial-gradient(circle at 92% 96%, rgba(217, 119, 6, 0.06) 0%, transparent 45%);
+            color: var(--navy-900);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mono { font-family: var(--font-mono); }
+        .container { max-width: 1180px; margin: 0 auto; width: 100%; }
+
+        /* =========================================================================
+           2. HEADER & NAVIGASI 4 TAB
+           ========================================================================= */
+        header {
+            background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 52%, var(--blue-800) 100%);
+            color: var(--white);
+            padding: 1.15rem 1rem 0.9rem;
+            box-shadow: 0 4px 22px rgba(2, 6, 23, 0.34);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.95rem;
+        }
+
+        .brand-wrap { display: flex; align-items: center; gap: 0.95rem; }
+
+        .brand-icon {
+            width: 58px; height: 58px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1.5px solid rgba(253, 230, 138, 0.7);
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .header-badge {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.32);
+            border: 1px solid rgba(253, 230, 138, 0.7);
+            color: #fef3c7;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            padding: 0.18rem 0.72rem;
+            border-radius: 999px;
+            margin-bottom: 0.28rem;
+        }
+
+        .header-title { font-size: 1.32rem; font-weight: 800; line-height: 1.25; color: var(--white); }
+        .header-subtitle { font-size: 0.84rem; color: var(--blue-100); margin-top: 0.12rem; }
+
+        .teacher-box {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            margin-top: 0.4rem;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(147, 197, 253, 0.55);
+            padding: 0.22rem 0.78rem;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            color: var(--blue-50);
+        }
+        .teacher-box strong { color: #fde68a; font-weight: 800; }
+
+        .btn-print {
+            background: rgba(255, 255, 255, 0.14);
+            color: var(--white);
+            border: 1.5px solid rgba(255, 255, 255, 0.48);
+            padding: 0.62rem 1.15rem;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            transition: all 0.2s;
+        }
+        .btn-print:hover { background: var(--amber-600); border-color: var(--amber-600); }
+
+        .nav-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.48rem;
+            background: rgba(2, 6, 23, 0.5);
+            padding: 0.38rem;
+            border-radius: 14px;
+            border: 1px solid rgba(253, 230, 138, 0.25);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--blue-100);
+            padding: 0.66rem 0.65rem;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; gap: 0.35rem;
+            text-align: center;
+        }
+        .tab-btn:hover { background: rgba(255, 255, 255, 0.14); color: var(--white); }
+        .tab-btn.active {
+            background: var(--white);
+            color: var(--blue-800);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+        }
+
+        /* =========================================================================
+           3. KOMPONEN UMUM, ACCORDION, PANEL & TABEL
+           ========================================================================= */
+        main { flex: 1; padding: 1.65rem 1rem 3rem; }
+        .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+        .tab-panel.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            padding: 1.55rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--slate-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .pill {
+            display: inline-block;
+            font-size: 0.72rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.24rem 0.75rem; border-radius: 999px;
+            margin-bottom: 0.5rem;
+        }
+        .pill-blue { background: var(--blue-100); color: var(--blue-900); border: 1px solid #bfdbfe; }
+        .pill-amber { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); }
+        .pill-navy { background: var(--slate-100); color: var(--navy-900); border: 1px solid var(--slate-300); }
+
+        h2 { font-size: 1.32rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.4rem; }
+        h3 { font-size: 1.02rem; font-weight: 700; color: var(--navy-900); margin-bottom: 0.3rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.1rem; }
+
+        .info-panel-blue {
+            background: var(--blue-50);
+            border: 1.5px solid #bfdbfe;
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--navy-900);
+        }
+        .info-panel-amber {
+            background: var(--amber-50);
+            border: 1.5px solid var(--amber-200);
+            border-radius: 13px; padding: 1rem 1.15rem; font-size: 0.86rem; color: var(--amber-900);
+        }
+        .info-panel-dark {
+            background: var(--navy-900); color: #f8fafc;
+            border-radius: 13px; padding: 1.05rem 1.2rem;
+            border-left: 4px solid var(--amber-500);
+        }
+        .info-panel-dark .panel-head { font-size: 0.92rem; font-weight: 800; color: #fde68a; margin-bottom: 0.45rem; }
+
+        .info-panel-blue ul, .info-panel-amber ul { padding-left: 1.15rem; margin-top: 0.3rem; }
+        .info-panel-blue li, .info-panel-amber li { margin-bottom: 0.32rem; }
+
+        .formula-banner {
+            background: linear-gradient(90deg, var(--navy-900), var(--blue-700));
+            color: #ffffff;
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            text-align: center;
+            font-size: 1.18rem;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            margin-bottom: 1rem;
+            border: 1.5px solid #60a5fa;
+            font-family: var(--font-mono);
+        }
+        .formula-banner span.sub-f {
+            display: block; font-family: var(--font-sans); font-size: 0.78rem; font-weight: 600; color: #fde68a; margin-top: 0.25rem;
+        }
+
+        /* Accordion */
+        .accordion-list { display: flex; flex-direction: column; gap: 0.9rem; margin-top: 1rem; }
+        .acc-item {
+            border: 1.5px solid var(--slate-300); border-radius: 15px;
+            background: var(--slate-50); overflow: hidden; transition: all 0.2s ease;
+        }
+        .acc-item.open { border-color: var(--blue-700); background: var(--white); box-shadow: 0 6px 18px rgba(29, 78, 216, 0.09); }
+        .acc-header {
+            width: 100%; background: transparent; border: none;
+            padding: 1.02rem 1.25rem; display: flex; justify-content: space-between;
+            align-items: center; gap: 1rem; cursor: pointer; text-align: left;
+        }
+        .acc-header:hover { background: var(--blue-50); }
+        .acc-title-wrap { display: flex; align-items: center; gap: 0.85rem; }
+        .acc-svg-box {
+            width: 44px; height: 44px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--navy-950), var(--blue-800), var(--blue-600));
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .acc-tag {
+            background: var(--amber-50); border: 1px solid var(--amber-200);
+            color: var(--amber-900); font-weight: 800; font-size: 0.74rem;
+            padding: 0.22rem 0.7rem; border-radius: 8px; white-space: nowrap;
+        }
+        .acc-body { display: none; padding: 1.2rem 1.3rem 1.35rem; border-top: 1px solid var(--slate-200); background: var(--white); }
+        .acc-item.open .acc-body { display: block; animation: fadeIn 0.25s ease; }
+
+        /* Tabel */
+        .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--slate-300); margin-top: 0.5rem; }
+        table.sci-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; background: var(--white); }
+        table.sci-table th { background: var(--navy-900); color: var(--white); text-align: left; padding: 0.68rem 0.85rem; font-weight: 800; }
+        table.sci-table td { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--slate-200); vertical-align: top; }
+        table.sci-table tr:nth-child(even) td { background: var(--slate-50); }
+
+        .tab-nav-footer {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; margin-top: 1.45rem; padding-top: 1.1rem; border-top: 1.5px dashed var(--slate-300);
+        }
+        .btn-nav-step {
+            background: var(--blue-50); color: var(--blue-800);
+            border: 1.5px solid #bfdbfe; padding: 0.65rem 1.15rem;
+            border-radius: 11px; font-size: 0.84rem; font-weight: 800; cursor: pointer; transition: all 0.18s;
+        }
+        .btn-nav-step:hover { background: var(--blue-700); color: var(--white); }
+        .btn-nav-step.next {
+            background: linear-gradient(90deg, var(--navy-900), var(--blue-700));
+            color: var(--white); border: none; box-shadow: 0 4px 12px rgba(29, 78, 216, 0.24);
+        }
+
+        /* =========================================================================
+           4. TAB 2: LAB VIRTUAL (BALOK DI ATAS SPONS & KLASIFIKASI 8 KASUS)
+           ========================================================================= */
+        .lab-panel {
+            background: linear-gradient(135deg, #eff6ff 0%, #ffffff 55%, #fffbeb 100%);
+            border: 2px solid #bfdbfe;
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.65rem;
+        }
+
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 1.25rem;
+            align-items: stretch;
+            margin-top: 1rem;
+        }
+
+        .lab-stage {
+            background: var(--navy-900);
+            border-radius: 16px;
+            padding: 1rem;
+            border: 1.5px solid var(--blue-600);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lab-controls {
+            background: var(--white);
+            border: 1.5px solid var(--slate-300);
+            border-radius: 16px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .ctrl-group label {
+            display: flex; justify-content: space-between; align-items: center;
+            font-size: 0.82rem; font-weight: 800; color: var(--navy-900); margin-bottom: 0.28rem;
+        }
+        .ctrl-group input[type="range"] { width: 100%; accent-color: var(--blue-700); cursor: pointer; }
+
+        .btn-row { display: flex; flex-wrap: wrap; gap: 0.42rem; }
+        .chip-btn {
+            border: 1.5px solid var(--slate-300); background: var(--slate-50);
+            color: var(--navy-900); padding: 0.42rem 0.76rem; border-radius: 9px;
+            font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+        }
+        .chip-btn:hover { border-color: var(--blue-700); background: var(--blue-50); }
+        .chip-btn.active { background: var(--blue-700); border-color: var(--blue-700); color: #fef3c7; }
+
+        .readout-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.55rem;
+            margin-top: 0.2rem;
+        }
+        .readout-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 10px;
+            padding: 0.55rem 0.75rem;
+        }
+        .readout-lbl { font-size: 0.72rem; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+        .readout-val { font-size: 0.96rem; font-weight: 900; color: var(--navy-900); font-family: var(--font-mono); }
+
+        .output-box {
+            background: var(--blue-50);
+            border: 1.5px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 0.85rem 1rem;
+        }
+        .rate-display { font-size: 1.5rem; font-weight: 900; color: var(--blue-800); font-family: var(--font-mono); line-height: 1.2; }
+        .status-pill {
+            display: inline-block; font-size: 0.74rem; font-weight: 800;
+            padding: 0.2rem 0.65rem; border-radius: 999px; margin-top: 0.25rem;
+        }
+        .status-ok { background: var(--success-bg); color: var(--success); border: 1px solid var(--success-border); }
+        .status-warn { background: var(--amber-100); color: var(--amber-900); border: 1px solid var(--amber-200); }
+        .status-bad { background: var(--danger-bg); color: var(--danger); border: 1px solid var(--danger-border); }
+
+        /* Simulator 2: Tantangan Klasifikasi 8 Kasus */
+        .challenge-header {
+            display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+            gap: 0.75rem; background: var(--white); border: 1.5px solid var(--amber-200);
+            border-radius: 12px; padding: 0.85rem 1.1rem; margin: 0.9rem 0 1rem;
+        }
+        .case-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.95rem; }
+        .case-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 14px; padding: 1rem 1.1rem;
+            display: flex; flex-direction: column; justify-content: space-between; gap: 0.65rem;
+        }
+        .case-card.ok { border-color: var(--success); background: var(--success-bg); }
+        .case-card.bad { border-color: var(--danger); background: var(--danger-bg); }
+
+        .cls-btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
+        .cls-btn {
+            background: var(--slate-50); border: 1.5px solid var(--slate-300);
+            color: var(--navy-900); padding: 0.44rem 0.65rem; border-radius: 8px;
+            font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s;
+        }
+        .cls-btn:hover:not(:disabled) { background: var(--blue-50); border-color: var(--blue-700); }
+        .cls-btn.picked-ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .cls-btn.picked-bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        /* =========================================================================
+           5. TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL HOTS)
+           ========================================================================= */
+        .ex-card {
+            background: var(--white); border: 1.5px solid var(--slate-300);
+            border-radius: 16px; padding: 1.35rem; margin-bottom: 1.2rem;
+        }
+        .ex-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
+        .ex-num { background: var(--navy-900); color: #fde68a; font-size: 0.78rem; font-weight: 800; padding: 0.25rem 0.75rem; border-radius: 8px; }
+        .ex-topic { background: var(--amber-50); color: var(--amber-900); border: 1px solid var(--amber-200); font-size: 0.78rem; font-weight: 700; padding: 0.2rem 0.7rem; border-radius: 8px; }
+        .ex-q-text { font-size: 0.94rem; font-weight: 600; color: var(--navy-900); margin-bottom: 0.9rem; white-space: pre-line; }
+
+        .btn-sol {
+            background: var(--blue-700); color: var(--white); border: none;
+            padding: 0.54rem 1rem; border-radius: 10px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-sol:hover { background: var(--amber-600); }
+
+        .ex-sol-box {
+            display: none; margin-top: 0.95rem;
+            background: var(--blue-50); border-left: 4px solid var(--blue-700);
+            border-radius: 0 12px 12px 0; padding: 1rem 1.2rem; font-size: 0.87rem;
+        }
+        .ex-sol-box.open { display: block; animation: fadeIn 0.28s ease; }
+        .sol-step { padding-bottom: 0.52rem; margin-bottom: 0.52rem; border-bottom: 1px solid #bfdbfe; white-space: pre-line; }
+        .sol-step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .sol-lbl { font-weight: 800; color: var(--blue-900); margin-right: 0.35rem; }
+        .final-ans-pill {
+            display: inline-block; background: var(--white); border: 1.5px solid var(--blue-700);
+            color: var(--navy-900); padding: 0.3rem 0.75rem; border-radius: 8px; font-weight: 800; margin-top: 0.25rem;
+        }
+
+        /* =========================================================================
+           6. TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR)
+           ========================================================================= */
+        .student-bar {
+            display: grid; grid-template-columns: 1.4fr 1fr 0.75fr auto;
+            gap: 0.85rem; align-items: end;
+            background: var(--blue-50); border: 1px solid #bfdbfe;
+            padding: 1rem; border-radius: 14px; margin-bottom: 1rem;
+        }
+        .field-group label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--blue-900); margin-bottom: 0.3rem; }
+        .field-group input, .field-group select {
+            width: 100%; padding: 0.55rem 0.82rem; border-radius: 9px;
+            border: 1px solid #bfdbfe; font-size: 0.9rem; background: var(--white); color: var(--navy-900);
+        }
+        .progress-badge {
+            background: var(--white); border: 1.5px solid var(--blue-700);
+            padding: 0.55rem 1rem; border-radius: 10px; font-size: 0.84rem; font-weight: 800;
+            color: var(--blue-800); text-align: center; white-space: nowrap;
+        }
+
+        .q-jump-bar {
+            display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.55rem;
+            margin-bottom: 1.2rem; padding: 0.8rem; background: var(--slate-100);
+            border-radius: 12px; border: 1px solid var(--slate-200); align-items: center;
+        }
+        .q-dots-wrap { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+        .q-dot {
+            width: 34px; height: 32px; border-radius: 8px;
+            border: 1.5px solid var(--slate-300); background: var(--white);
+            color: var(--slate-700); font-weight: 800; font-size: 0.78rem; cursor: pointer;
+        }
+        .q-dot.answered { background: var(--blue-100); border-color: var(--blue-700); color: var(--blue-900); }
+        .q-dot.ok { background: var(--success); border-color: var(--success); color: var(--white); }
+        .q-dot.bad { background: var(--danger); border-color: var(--danger); color: var(--white); }
+
+        .btn-shuffle {
+            background: var(--amber-50); border: 1.5px solid var(--amber-200);
+            color: var(--amber-900); padding: 0.45rem 0.85rem; border-radius: 9px;
+            font-size: 0.78rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-shuffle:hover { background: var(--amber-600); color: var(--white); }
+
+        .quiz-card {
+            background: var(--white); border: 1.5px solid var(--slate-200);
+            border-radius: 16px; padding: 1.3rem; margin-bottom: 1.1rem; scroll-margin-top: 150px;
+        }
+        .quiz-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.65rem; }
+        .quiz-num-label { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 0.85rem; color: var(--blue-800); }
+        .quiz-num-label span {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: var(--blue-50); border: 1px solid #bfdbfe;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .quiz-q { font-weight: 700; font-size: 0.93rem; color: var(--navy-900); margin-bottom: 0.8rem; white-space: pre-line; }
+        .quiz-svg-wrap { background: var(--navy-900); border-radius: 12px; padding: 0.6rem; margin-bottom: 0.85rem; text-align: center; }
+
+        .opts-col { display: flex; flex-direction: column; gap: 0.5rem; }
+        .opt-btn {
+            width: 100%; text-align: left; background: var(--slate-50);
+            border: 1.5px solid var(--slate-300); border-radius: 11px;
+            padding: 0.66rem 0.92rem; font-size: 0.87rem; color: var(--slate-700);
+            cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.7rem;
+        }
+        .opt-btn:hover:not(:disabled) { background: var(--blue-50); border-color: var(--blue-700); }
+        .opt-btn.selected { background: var(--blue-50); border-color: var(--blue-700); color: var(--navy-900); font-weight: 700; }
+        .opt-btn.correct { background: var(--success-bg); border-color: var(--success); color: #064e3b; font-weight: 700; }
+        .opt-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: #991b1b; font-weight: 700; }
+
+        .opt-left { display: flex; align-items: center; gap: 0.6rem; }
+        .opt-letter {
+            width: 26px; height: 26px; border-radius: 7px;
+            background: var(--white); border: 1px solid #94a3b8;
+            font-size: 0.78rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .opt-btn.selected .opt-letter { background: var(--blue-700); color: #fef3c7; border-color: var(--blue-700); }
+        .opt-btn.correct .opt-letter { background: var(--success); color: var(--white); border-color: var(--success); }
+        .opt-btn.wrong .opt-letter { background: var(--danger); color: var(--white); border-color: var(--danger); }
+
+        .quiz-exp {
+            margin-top: 0.85rem; padding: 0.8rem 1rem; border-radius: 10px; font-size: 0.84rem;
+            background: var(--amber-50); border: 1px solid var(--amber-200); color: var(--amber-900);
+        }
+        .quiz-exp.is-ok { background: var(--success-bg); border-color: var(--success-border); color: #064e3b; }
+
+        .result-banner {
+            display: none;
+            background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-900) 56%, var(--blue-700) 100%);
+            color: var(--white); border-radius: 18px; padding: 1.7rem; margin-bottom: 1.4rem; box-shadow: var(--shadow-md);
+        }
+        .result-banner.show { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.2rem; animation: fadeIn 0.35s ease; }
+        .score-card { background: var(--white); color: var(--blue-800); padding: 1rem 1.75rem; border-radius: 16px; text-align: center; }
+        .score-card .big-score { font-size: 2.7rem; font-weight: 900; line-height: 1.1; display: block; font-family: var(--font-mono); }
+
+        .quiz-footer-btns { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+        .btn-submit-eval {
+            background: linear-gradient(90deg, var(--navy-900), var(--blue-700));
+            color: var(--white); border: none; padding: 0.85rem 1.45rem;
+            border-radius: 12px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+        }
+        .btn-reset-eval {
+            background: var(--slate-200); color: var(--navy-900); border: none;
+            padding: 0.85rem 1.2rem; border-radius: 12px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+        }
+
+        footer {
+            background: var(--white); border-top: 1px solid var(--slate-200);
+            padding: 1.2rem 1rem; text-align: center; font-size: 0.82rem; color: var(--slate-500);
+        }
+
+        @media (max-width: 960px) {
+            .grid-2, .lab-grid, .case-grid { grid-template-columns: 1fr; }
+            .nav-tabs { grid-template-columns: repeat(2, 1fr); }
+            .student-bar { grid-template-columns: 1fr; }
+        }
+
+        @media print {
+            header, .nav-tabs, .btn-print, .quiz-footer-btns, .lab-panel, .q-jump-bar, .tab-nav-footer, footer { display: none !important; }
+            .tab-panel, .acc-body, .ex-sol-box { display: block !important; }
+            body { background: #ffffff !important; }
+            .card, .quiz-card, .ex-card, .acc-item { box-shadow: none !important; border: 1px solid #94a3b8 !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="brand-wrap">
+                    <div class="brand-icon" aria-hidden="true">
+                        <!-- Ikon SVG Tekanan Balok & Gaya -->
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="2" x2="12" y2="10" stroke="#f59e0b" stroke-width="2.4"></line>
+                            <polyline points="8 6 12 10 16 6" stroke="#f59e0b" stroke-width="2.2"></polyline>
+                            <rect x="4" y="12" width="16" height="6" rx="1.5" fill="rgba(59,130,246,0.35)" stroke="#93c5fd"></rect>
+                            <line x1="2" y1="21" x2="22" y2="21" stroke="#fde68a" stroke-width="2"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="header-badge">IPA SMP Kelas IX &bull; Fase D &bull; Kurikulum Merdeka</span>
+                        <h1 class="header-title">Tekanan Zat Padat &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</h1>
+                        <p class="header-subtitle">Materi &amp; Segitiga Rumus P&ndash;F&ndash;A, Lab Virtual Balok di Atas Spons, 5 Contoh Soal HOTS &amp; Evaluasi 15 Butir</p>
+                        <div class="teacher-box">
+                            <span>Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></span>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-print" onclick="window.print()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                        <rect x="6" y="14" width="12" height="8"></rect>
+                    </svg>
+                    Cetak / Simpan PDF
+                </button>
+            </div>
+
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">📘 1. Materi &amp; Konsep Inti</button>
+                <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">🔬 2. Lab Virtual Tekanan</button>
+                <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">💡 3. Contoh Soal &amp; Pembahasan (5)</button>
+                <button class="tab-btn" id="tab-btn-4" onclick="switchTab(4)">🏆 4. Latihan Soal Evaluasi (15)</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- TAB 1: MATERI & KONSEP INTI -->
+        <section id="panel-1" class="tab-panel active">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+                    <div>
+                        <span class="pill pill-blue">Peta Konsep Fisika Teknik &bull; Kelas IX</span>
+                        <h2>Lima Konsep Inti Tekanan Zat Padat</h2>
+                        <p style="font-size:0.9rem; color:var(--slate-500);">Klik setiap kartu accordion untuk membuka atau menutup penjelasan rumus, diagram SVG inline, dan tabel konversi.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-acc" onclick="toggleAllAcc()">Buka Semua Kartu Materi</button>
+                </div>
+
+                <div class="accordion-list" id="accordion-container"></div>
+
+                <div class="tab-nav-footer">
+                    <span style="font-size:0.82rem; color:var(--slate-500);">Lanjutkan ke Lab Virtual untuk menguji posisi balok di atas spons/plastisin!</span>
+                    <button class="btn-nav-step next" onclick="switchTab(2)">Lanjut &rarr; Lab Virtual Tekanan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LAB VIRTUAL TEKANAN ZAT PADAT -->
+        <section id="panel-2" class="tab-panel">
+
+            <!-- SIMULATOR 1: EKSPERIMEN BALOK DI ATAS SPONS/PLASTISIN -->
+            <div class="lab-panel">
+                <span class="pill pill-blue">Simulator 1 &bull; Hubungan Massa, Luas Tumpuan &amp; Tekanan</span>
+                <h2>Eksperimen Balok di Atas Spons / Plastisin (g = 10 m/s²)</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500);">Atur massa balok <strong>m</strong>, dimensi <strong>p, l, t</strong> (cm), lalu pilih sisi tumpuan untuk mengamati perubahan kedalaman cekungan pada spons/plastisin.</p>
+
+                <div class="lab-grid">
+                    <div class="lab-stage">
+                        <svg id="sponge-svg" viewBox="0 0 440 270" width="100%" height="260"></svg>
+                    </div>
+
+                    <div class="lab-controls">
+                        <div class="ctrl-group">
+                            <label><span>Massa Balok (m)</span><span class="mono" id="lbl-m">5 kg</span></label>
+                            <input type="range" id="rng-m" min="1" max="20" value="5" oninput="updateSpongeLab()">
+                        </div>
+
+                        <div class="grid-2" style="gap:0.6rem;">
+                            <div class="ctrl-group">
+                                <label><span>Panjang (p)</span><span class="mono" id="lbl-p">50 cm</span></label>
+                                <input type="range" id="rng-p" min="10" max="100" step="5" value="50" oninput="updateSpongeLab()">
+                            </div>
+                            <div class="ctrl-group">
+                                <label><span>Lebar (l)</span><span class="mono" id="lbl-l">20 cm</span></label>
+                                <input type="range" id="rng-l" min="10" max="80" step="5" value="20" oninput="updateSpongeLab()">
+                            </div>
+                        </div>
+
+                        <div class="ctrl-group">
+                            <label><span>Tinggi (t)</span><span class="mono" id="lbl-t">10 cm</span></label>
+                            <input type="range" id="rng-t" min="5" max="60" step="5" value="10" oninput="updateSpongeLab()">
+                        </div>
+
+                        <div class="ctrl-group">
+                            <label><span>Posisi Tumpuan Balok</span></label>
+                            <div class="btn-row" id="face-btn-row">
+                                <button class="chip-btn active" onclick="setBlockFace('pl', this)">Alas (p &times; l)</button>
+                                <button class="chip-btn" onclick="setBlockFace('pt', this)">Sisi Depan (p &times; t)</button>
+                                <button class="chip-btn" onclick="setBlockFace('lt', this)">Sisi Samping (l &times; t)</button>
+                            </div>
+                        </div>
+
+                        <div class="readout-grid">
+                            <div class="readout-card">
+                                <div class="readout-lbl">Gaya Tekan (F = m&middot;g)</div>
+                                <div class="readout-val" id="ro-f">50 N</div>
+                            </div>
+                            <div class="readout-card">
+                                <div class="readout-lbl">Luas Bidang Tekan (A)</div>
+                                <div class="readout-val" id="ro-a" style="font-size:0.86rem;">1000 cm² (0,1 m²)</div>
+                            </div>
+                        </div>
+
+                        <div class="output-box">
+                            <span style="font-size:0.74rem; font-weight:800; color:var(--slate-500); text-transform:uppercase;">Besar Tekanan (P = F / A)</span>
+                            <div class="rate-display" id="ro-p">500 Pa <span style="font-size:0.95rem; color:var(--slate-500);">(0,50 kPa)</span></div>
+                            <span class="status-pill status-ok" id="ro-status">Tekanan Rendah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIMULATOR 2: TANTANGAN KLASIFIKASI 8 KASUS -->
+            <div class="lab-panel" style="background:linear-gradient(135deg,#fffbeb 0%,#ffffff 55%,#eff6ff 100%); border-color:var(--amber-200);">
+                <span class="pill pill-amber">Simulator 2 &bull; Mini-Kuis 8 Kasus Kontekstual</span>
+                <h2>Tantangan Klasifikasi: Memperbesar vs Memperkecil Tekanan</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500);">Tentukan apakah setiap alat atau adaptasi berikut dirancang untuk <strong>Memperbesar Tekanan</strong> (A diperkecil) atau <strong>Memperkecil Tekanan</strong> (A diperbesar).</p>
+
+                <div class="challenge-header">
+                    <div style="font-size:0.88rem; font-weight:800; color:var(--navy-900);">
+                        Skor Anda: <span class="mono" style="font-size:1.05rem; color:var(--blue-800);" id="cls-score-lbl">0 / 8 benar</span>
+                        <span style="font-weight:600; color:var(--slate-500); margin-left:0.5rem;" id="cls-done-lbl">(Terjawab: 0 dari 8)</span>
+                    </div>
+                    <button class="btn-reset-eval" style="padding:0.42rem 0.9rem; font-size:0.8rem;" onclick="resetClsGame()">🔄 Ulangi Tantangan</button>
+                </div>
+
+                <div class="case-grid" id="cls-game-grid"></div>
+            </div>
+
+            <div class="tab-nav-footer">
+                <button class="btn-nav-step" onclick="switchTab(1)">&larr; Kembali ke Tab 1: Materi</button>
+                <button class="btn-nav-step next" onclick="switchTab(3)">Lanjut &rarr; Contoh Soal &amp; Pembahasan (5)</button>
+            </div>
+        </section>
+
+        <!-- TAB 3: CONTOH SOAL & PEMBAHASAN (5 SOAL) -->
+        <section id="panel-3" class="tab-panel">
+            <div class="card">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem; margin-bottom:1.1rem;">
+                    <div>
+                        <span class="pill pill-amber">Pembahasan Terstruktur Setara Ujian Kelas IX</span>
+                        <h2>Contoh Soal &amp; Pembahasan (5 Soal Uraian / HOTS)</h2>
+                        <p style="font-size:0.88rem; color:var(--slate-500);">Klik <strong>"Tampilkan Pembahasan"</strong> untuk membaca alur lengkap: <em>Diketahui, Ditanya, Rumus/Konsep, Langkah Penyelesaian, dan Kesimpulan Jawaban</em>.</p>
+                    </div>
+                    <button class="btn-sol" id="btn-toggle-all-ex" onclick="toggleAllExamples()">Buka Semua Pembahasan</button>
+                </div>
+
+                <div id="examples-container"></div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(2)">&larr; Kembali ke Tab 2: Lab Virtual</button>
+                    <button class="btn-nav-step next" onclick="switchTab(4)">Lanjut &rarr; Latihan Soal Evaluasi (15)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LATIHAN SOAL EVALUASI (15 BUTIR) -->
+        <section id="panel-4" class="tab-panel">
+            <div class="card">
+                <span class="pill pill-blue">Evaluasi Mandiri IPA Kelas IX &bull; 15 Butir Pilihan Ganda (A&ndash;D)</span>
+                <h2>Latihan Soal Evaluasi &mdash; Tekanan Zat Padat (15 Butir)</h2>
+                <p style="font-size:0.88rem; color:var(--slate-500); margin-bottom:1rem;">Lengkapi identitasmu, kerjakan seluruh 15 soal pilihan ganda (A&ndash;D), lalu tekan <strong>"Periksa &amp; Nilai Kuis"</strong>.</p>
+
+                <div class="student-bar">
+                    <div class="field-group">
+                        <label for="siswa-nama">Nama Lengkap Siswa:</label>
+                        <input type="text" id="siswa-nama" placeholder="Ketik nama lengkapmu...">
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-kelas">Kelas:</label>
+                        <select id="siswa-kelas">
+                            <option value="">-- Pilih Kelas --</option>
+                            <option value="IX-A">IX-A</option><option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option><option value="IX-D">IX-D</option>
+                            <option value="IX-E">IX-E</option><option value="IX-F">IX-F</option>
+                            <option value="IX-G">IX-G</option><option value="IX-H">IX-H</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="siswa-absen">Nomor Absen:</label>
+                        <input type="text" id="siswa-absen" placeholder="Contoh: 09">
+                    </div>
+                    <div class="progress-badge">
+                        Terjawab: <span id="quiz-progress-lbl" class="mono">0 / 15</span>
+                    </div>
+                </div>
+
+                <div class="q-jump-bar" id="q-jump-bar"></div>
+
+                <div class="result-banner" id="result-banner">
+                    <div>
+                        <span style="display:inline-block; background:rgba(217,119,6,0.3); border:1px solid rgba(253,230,138,0.5); padding:0.14rem 0.68rem; border-radius:999px; font-size:0.72rem; font-weight:800; color:#fef3c7;">Rekap Evaluasi Tekanan Zat Padat &bull; Ibu Iin Indriyati</span>
+                        <h2 style="color:#ffffff; margin-top:0.35rem;" id="result-predikat">Predikat: Sangat Baik</h2>
+                        <p style="font-size:0.9rem; color:#dbeafe;" id="result-student">Siswa: -</p>
+                        <p style="font-size:0.86rem; color:#fde68a; margin-top:0.3rem;" id="result-stats">Benar: 0 | Salah: 0 | Kosong: 0</p>
+                    </div>
+                    <div class="score-card">
+                        <span style="font-size:0.72rem; font-weight:800; color:#64748b; text-transform:uppercase;">Nilai Akhir</span>
+                        <span class="big-score" id="result-score">0</span>
+                        <span style="font-size:0.75rem; font-weight:700; color:#475569;">Skala 0 &ndash; 100</span>
+                    </div>
+                </div>
+
+                <div id="quiz-list-container"></div>
+
+                <div class="quiz-footer-btns">
+                    <button class="btn-reset-eval" onclick="resetQuiz(false)">🔄 Reset Kuis</button>
+                    <button class="btn-submit-eval" id="btn-submit-eval" onclick="gradeQuiz()">🎯 Periksa &amp; Nilai Kuis</button>
+                </div>
+
+                <div class="tab-nav-footer">
+                    <button class="btn-nav-step" onclick="switchTab(3)">&larr; Kembali ke Tab 3: Contoh Soal</button>
+                    <button class="btn-nav-step next" onclick="switchTab(1)">🏠 Kembali ke Tab 1: Materi</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>Tekanan Zat Padat &mdash; IPA SMP Kelas IX (Fase D &bull; Kurikulum Merdeka)</strong> &bull; Disusun oleh: <strong>Ibu Iin Indriyati (Guru IPA SMP)</strong></p>
+        </div>
+    </footer>
+
+    <script>
+        /* =========================================================================
+           1. NAVIGASI 4 TAB
+           ========================================================================= */
+        function switchTab(idx) {
+            for (let i = 1; i <= 4; i++) {
+                document.getElementById(`panel-${i}`).classList.remove('active');
+                document.getElementById(`tab-btn-${i}`).classList.remove('active');
+            }
+            document.getElementById(`panel-${idx}`).classList.add('active');
+            document.getElementById(`tab-btn-${idx}`).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /* =========================================================================
+           2. TAB 1 - 5 KARTU ACCORDION MATERI + ILUSTRASI SVG
+           ========================================================================= */
+        const accordionTopics = [
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><polygon points="12 3 21 20 3 20"/></svg>`,
+                title: "1. Konsep Dasar Tekanan Zat Padat",
+                subtitle: "Definisi tekanan, rumus P = F / A, satuan Pa (N/m²), serta SVG segitiga rumus P-F-A",
+                tag: "Rumus Inti",
+                html: `
+                    <div class="formula-banner">
+                        P = F / A
+                        <span class="sub-f">P = Tekanan (Pa atau N/m²) &nbsp;|&nbsp; F = Gaya tekan (N) &nbsp;|&nbsp; A = Luas bidang tekan (m²)</span>
+                    </div>
+                    <div class="grid-2">
+                        <div class="info-panel-dark" style="display:flex; flex-direction:column; align-items:center;">
+                            <div class="panel-head" style="width:100%;">SVG Segitiga Rumus P &ndash; F &ndash; A</div>
+                            <svg viewBox="0 0 260 155" width="240" height="145">
+                                <polygon points="130,12 242,142 18,142" fill="#1e293b" stroke="#fde68a" stroke-width="3"/>
+                                <line x1="74" y1="78" x2="186" y2="78" stroke="#60a5fa" stroke-width="2.5"/>
+                                <line x1="130" y1="78" x2="130" y2="142" stroke="#60a5fa" stroke-width="2.5"/>
+                                <text x="130" y="60" text-anchor="middle" fill="#fde68a" font-size="26" font-weight="bold">F</text>
+                                <text x="88" y="122" text-anchor="middle" fill="#93c5fd" font-size="24" font-weight="bold">P</text>
+                                <text x="172" y="122" text-anchor="middle" fill="#93c5fd" font-size="24" font-weight="bold">A</text>
+                            </svg>
+                            <p style="font-size:0.78rem; color:#cbd5e1;">Tutup yang dicari: <strong>P = F / A</strong> &bull; <strong>F = P &times; A</strong> &bull; <strong>A = F / P</strong></p>
+                        </div>
+                        <div class="info-panel-blue">
+                            <strong>Pengaruh Gaya (F) dan Luas Bidang (A):</strong>
+                            <ul>
+                                <li><strong>Sebanding dengan gaya tekan (F):</strong> makin besar gaya tekan pada luas yang sama, makin besar tekanannya.</li>
+                                <li><strong>Berbanding terbalik dengan luas bidang tekan (A):</strong> makin kecil luas permukaan sentuh, makin besar tekanannya.</li>
+                                <li><strong>Satuan Internasional (SI):</strong> Pascal (Pa), di mana <strong>1 Pa = 1 N/m²</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><rect x="3" y="8" width="18" height="10" rx="2"/><line x1="12" y1="2" x2="12" y2="8"/></svg>`,
+                title: "2. Gaya Berat & Tekanan Maksimum / Minimum Balok",
+                subtitle: "F = w = m × g, cara menentukan P_max (A terkecil) dan P_min (A terbesar) + SVG 3 posisi balok",
+                tag: "3 Posisi Balok",
+                html: `
+                    <div class="info-panel-dark" style="margin-bottom:0.9rem;">
+                        <div class="panel-head">SVG Ilustrasi Balok dalam 3 Posisi Tumpuan Berbeda</div>
+                        <svg viewBox="0 0 600 135" width="100%" height="130">
+                            <!-- Posisi 1: Tidur (p x l) -> P_min -->
+                            <rect x="28" y="68" width="140" height="36" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+                            <text x="98" y="90" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Alas: p &times; l (terbesar)</text>
+                            <text x="98" y="122" text-anchor="middle" fill="#86efac" font-size="10.5" font-weight="bold">P_min (Tekanan Minimum)</text>
+                            <line x1="18" y1="106" x2="180" y2="106" stroke="#fde68a" stroke-width="2.5"/>
+
+                            <!-- Posisi 2: Miring (p x t) -> Sedang -->
+                            <rect x="230" y="48" width="140" height="56" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+                            <text x="300" y="80" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">Sisi: p &times; t (sedang)</text>
+                            <text x="300" y="122" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="bold">P Sedang</text>
+                            <line x1="220" y1="106" x2="380" y2="106" stroke="#fde68a" stroke-width="2.5"/>
+
+                            <!-- Posisi 3: Berdiri (l x t) -> P_max -->
+                            <rect x="468" y="18" width="64" height="86" fill="#d97706" stroke="#fde68a" stroke-width="2"/>
+                            <text x="500" y="64" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="bold">l &times; t</text>
+                            <text x="500" y="122" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="bold">P_max (Tekanan Maksimum)</text>
+                            <line x1="430" y1="106" x2="570" y2="106" stroke="#fde68a" stroke-width="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="info-panel-amber">
+                        <strong>Rumus Gaya Berat &amp; Syarat P_max / P_min:</strong>
+                        <ul>
+                            <li>Jika massa benda diketahui, maka gaya tekan berasal dari gaya berat: <strong>F = w = m &times; g</strong> (di SMP umumnya <strong>g = 10 m/s²</strong>).</li>
+                            <li><strong>Tekanan Maksimum (P_max)</strong> diperoleh ketika benda diletakkan pada <strong>luas bidang sentuh terkecil (A_min)</strong>.</li>
+                            <li><strong>Tekanan Minimum (P_min)</strong> diperoleh ketika benda diletakkan pada <strong>luas bidang sentuh terbesar (A_max)</strong>.</li>
+                        </ul>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>`,
+                title: "3. Konversi Satuan Luas & Tekanan",
+                subtitle: "Tabel tangga konversi cm²/dm²/mm² ke m² serta kPa/MPa ke Pa agar bebas salah hitung",
+                tag: "Konversi Satuan",
+                html: `
+                    <div class="table-wrap" style="margin-bottom:0.85rem;">
+                        <table class="sci-table">
+                            <thead>
+                                <tr><th>Jenis Konversi</th><th>Faktor Pengali / Pembagi</th><th>Contoh Cepat</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>cm² &rarr; m²</strong></td><td>Bagi <strong>10.000</strong> (atau &times; 10⁻⁴)</td><td>500 cm² = 0,05 m²</td></tr>
+                                <tr><td><strong>dm² &rarr; m²</strong></td><td>Bagi <strong>100</strong> (atau &times; 10⁻²)</td><td>25 dm² = 0,25 m²</td></tr>
+                                <tr><td><strong>mm² &rarr; m²</strong></td><td>Bagi <strong>1.000.000</strong> (atau &times; 10⁻⁶)</td><td>2 mm² = 2 &times; 10⁻⁶ m²</td></tr>
+                                <tr><td><strong>kPa &rarr; Pa</strong></td><td>Kali <strong>1.000</strong></td><td>2,5 kPa = 2.500 Pa</td></tr>
+                                <tr><td><strong>MPa &rarr; Pa</strong></td><td>Kali <strong>1.000.000</strong></td><td>1,2 MPa = 1.200.000 Pa</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="info-panel-blue">
+                        <strong>Tips Menghindari Kesalahan:</strong> Selalu ubah satuan panjang (cm) ke meter (m) terlebih dahulu <em>sebelum</em> mengalikan luas (p &times; l), atau bagi hasil cm² dengan <strong>10.000</strong>.
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#93c5fd" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+                title: "4. Penerapan Konsep Tekanan dalam Kehidupan Sehari-hari",
+                subtitle: "Alat & adaptasi yang memperbesar tekanan vs memperkecil tekanan",
+                tag: "Aplikasi Nyata",
+                html: `
+                    <div class="grid-2">
+                        <div class="info-panel-amber">
+                            <strong style="display:block; margin-bottom:0.25rem;">Memperbesar Tekanan (A diperkecil):</strong>
+                            <ul>
+                                <li><strong>Mata pisau &amp; kapak tajam</strong> agar mudah memotong benda/kayu.</li>
+                                <li><strong>Ujung paku &amp; jarum suntik runcing</strong> agar mudah menembus kayu/kulit.</li>
+                                <li><strong>Gigi taring</strong> tajam untuk merobek daging.</li>
+                                <li><strong>Sepatu pul (bola)</strong> agar menancap kuat di rumput dan tidak tergelincir.</li>
+                            </ul>
+                        </div>
+                        <div class="info-panel-blue">
+                            <strong style="display:block; margin-bottom:0.25rem;">Memperkecil Tekanan (A diperbesar):</strong>
+                            <ul>
+                                <li><strong>Kaki bebek berselaput</strong> agar tidak tenggelam di lumpur.</li>
+                                <li><strong>Sepatu salju lebar</strong> agar tidak terperosok ke salju dalam.</li>
+                                <li><strong>Roda tank &amp; roda truk ganda</strong> agar tidak amblas di tanah lunak.</li>
+                                <li><strong>Bantalan rel kereta api &amp; pondasi rumah lebar</strong> agar beban terdistribusi merata.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                svgIcon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fde68a" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>`,
+                title: "5. Tabel Perbandingan & Rangkuman Rumus Penting",
+                subtitle: "Tekanan dasar, benda berkaki banyak (n × A_kaki), dan benda menumpuk",
+                tag: "Rangkuman",
+                html: `
+                    <div class="table-wrap">
+                        <table class="sci-table">
+                            <thead>
+                                <tr><th>Kasus Soal</th><th>Rumus yang Digunakan</th><th>Keterangan</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><strong>Tekanan Dasar</strong></td><td class="mono">P = F / A</td><td>F dalam N, A dalam m², P dalam Pa</td></tr>
+                                <tr><td><strong>Gaya Tekan dari Massa</strong></td><td class="mono">F = m &times; g</td><td>m dalam kg, g = 10 m/s²</td></tr>
+                                <tr><td><strong>Benda Berkaki (n buah)</strong></td><td class="mono">A_total = n &times; A_kaki</td><td>Contoh: meja berkaki 4 &rarr; A_total = 4 &times; A_kaki</td></tr>
+                                <tr><td><strong>Benda Menumpuk</strong></td><td class="mono">F_total = (m₁ + m₂) &times; g</td><td>A tetap memakai luas alas benda paling bawah</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            }
+        ];
+
+        function renderAccordion() {
+            document.getElementById('accordion-container').innerHTML = accordionTopics.map((item, idx) => `
+                <div class="acc-item ${idx === 0 ? 'open' : ''}" id="acc-item-${idx}">
+                    <button class="acc-header" onclick="toggleAccItem(${idx})">
+                        <div class="acc-title-wrap">
+                            <span class="acc-svg-box">${item.svgIcon}</span>
+                            <div>
+                                <h3 style="margin-bottom:0.1rem;">${item.title}</h3>
+                                <span style="font-size:0.81rem; color:var(--slate-500);">${item.subtitle}</span>
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.65rem;">
+                            <span class="acc-tag">${item.tag}</span>
+                            <span id="acc-arrow-${idx}" style="font-weight:800; color:var(--blue-700);">${idx === 0 ? '▲' : '▼'}</span>
+                        </div>
+                    </button>
+                    <div class="acc-body">${item.html}</div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAccItem(idx) {
+            const item = document.getElementById(`acc-item-${idx}`);
+            const arrow = document.getElementById(`acc-arrow-${idx}`);
+            item.classList.toggle('open');
+            arrow.textContent = item.classList.contains('open') ? '▲' : '▼';
+        }
+
+        let allAccOpen = false;
+        function toggleAllAcc() {
+            allAccOpen = !allAccOpen;
+            document.getElementById('btn-toggle-all-acc').textContent = allAccOpen ? 'Tutup Semua Kartu Materi' : 'Buka Semua Kartu Materi';
+            accordionTopics.forEach((_, idx) => {
+                document.getElementById(`acc-item-${idx}`).classList.toggle('open', allAccOpen);
+                document.getElementById(`acc-arrow-${idx}`).textContent = allAccOpen ? '▲' : '▼';
+            });
+        }
+
+        /* =========================================================================
+           3. TAB 2 - SIMULATOR 1: BALOK DI ATAS SPONS / PLASTISIN
+           ========================================================================= */
+        let blockFace = 'pl';
+
+        function setBlockFace(face, btn) {
+            blockFace = face;
+            document.querySelectorAll('#face-btn-row .chip-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateSpongeLab();
+        }
+
+        function updateSpongeLab() {
+            const m = Number(document.getElementById('rng-m').value);
+            const p = Number(document.getElementById('rng-p').value);
+            const l = Number(document.getElementById('rng-l').value);
+            const t = Number(document.getElementById('rng-t').value);
+
+            document.getElementById('lbl-m').textContent = `${m} kg`;
+            document.getElementById('lbl-p').textContent = `${p} cm`;
+            document.getElementById('lbl-l').textContent = `${l} cm`;
+            document.getElementById('lbl-t').textContent = `${t} cm`;
+
+            const F = m * 10;
+            let aCm2 = p * l;
+            let drawW = 160, drawH = 56, faceLbl = `p × l (${p}×${l} cm)`;
+            if (blockFace === 'pt') { aCm2 = p * t; drawW = 135; drawH = 82; faceLbl = `p × t (${p}×${t} cm)`; }
+            else if (blockFace === 'lt') { aCm2 = l * t; drawW = 86; drawH = 104; faceLbl = `l × t (${l}×${t} cm)`; }
+
+            const aM2 = aCm2 / 10000;
+            const P = F / aM2;
+            const kPa = P / 1000;
+
+            document.getElementById('ro-f').textContent = `${F} N`;
+            document.getElementById('ro-a').textContent = `${aCm2} cm² (${aM2.toFixed(4).replace('.', ',')} m²)`;
+            document.getElementById('ro-p').innerHTML = `${Math.round(P).toLocaleString('id-ID')} Pa <span style="font-size:0.9rem; color:var(--slate-500);">(${kPa.toFixed(2).replace('.', ',')} kPa)</span>`;
+
+            const stEl = document.getElementById('ro-status');
+            if (P < 1500) {
+                stEl.className = 'status-pill status-ok';
+                stEl.textContent = 'Tekanan Rendah — Cekungan Dangkal';
+            } else if (P <= 4500) {
+                stEl.className = 'status-pill status-warn';
+                stEl.textContent = 'Tekanan Sedang — Cekungan Cukup Dalam';
+            } else {
+                stEl.className = 'status-pill status-bad';
+                stEl.textContent = 'Tekanan Tinggi — Cekungan Sangat Dalam!';
+            }
+
+            // Kedalaman cekungan dinamis (proporsional 4px sampai 48px)
+            const sink = Math.min(48, Math.max(4, Math.round(P / 140)));
+            const bx = 220 - drawW / 2;
+            const spongeTop = 182;
+            const by = spongeTop + sink - drawH;
+
+            document.getElementById('sponge-svg').innerHTML = `
+                <!-- Meja Dasar -->
+                <rect x="30" y="238" width="380" height="14" rx="4" fill="#475569"/>
+                <!-- Balok Spons / Plastisin dengan cekungan dinamis -->
+                <path d="M55,${spongeTop} L${bx},${spongeTop} L${bx},${spongeTop + sink} L${bx + drawW},${spongeTop + sink} L${bx + drawW},${spongeTop} L385,${spongeTop} L385,238 L55,238 Z"
+                      fill="#f59e0b" stroke="#fde68a" stroke-width="2.5"/>
+                <text x="220" y="226" text-anchor="middle" fill="#0f172a" font-size="10.5" font-weight="bold">Spons / Plastisin (Kedalaman cekungan ≈ ${sink} px)</text>
+                <!-- Balok Tekan -->
+                <rect x="${bx}" y="${by}" width="${drawW}" height="${drawH}" rx="4" fill="#2563eb" stroke="#bfdbfe" stroke-width="2.5"/>
+                <text x="220" y="${by + drawH / 2 + 4}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="bold">m = ${m} kg (F = ${F} N)</text>
+                <!-- Panah Gaya Berat F -->
+                <line x1="220" y1="${by - 28}" x2="220" y2="${by - 4}" stroke="#fde68a" stroke-width="3.5"/>
+                <polygon points="213,${by - 10} 220,${by - 1} 227,${by - 10}" fill="#fde68a"/>
+                <text x="220" y="24" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="bold">Tumpuan Aktif: ${faceLbl}</text>
+            `;
+        }
+
+        /* =========================================================================
+           4. TAB 2 - SIMULATOR 2: KLASIFIKASI 8 KASUS KONTEKSTUAL
+           ========================================================================= */
+        const clsGameData = [
+            { text: "Mata pisau dapur diasah hingga sangat tipis dan tajam.", ans: "Besar", exp: "Luas permukaan ujung pisau diperkecil sehingga tekanan memotong meningkat." },
+            { text: "Roda tank dibuat dari rantai baja yang lebar.", ans: "Kecil", exp: "Luas bidang sentuh diperbesar agar tank tidak amblas di tanah lumpur." },
+            { text: "Ujung paku dibuat runcing.", ans: "Besar", exp: "Ujung runcing memiliki luas sangat kecil sehingga mudah menembus kayu." },
+            { text: "Kaki bebek dilengkapi selaput renang yang lebar.", ans: "Kecil", exp: "Selaput memperbesar luas pijakan agar bebek tidak tenggelam di lumpur." },
+            { text: "Sepatu pemain sepak bola menggunakan pul (paku) di bagian bawah.", ans: "Besar", exp: "Luas sentuh pul kecil agar menancap kuat di rumput." },
+            { text: "Pondasi bangunan bertingkat dibuat melebar di bagian bawah.", ans: "Kecil", exp: "Luas bidang tekan diperbesar agar tanah mampu menahan beban bangunan." },
+            { text: "Jarum suntik dibuat sangat halus dan runcing.", ans: "Besar", exp: "Luas ujung jarum amat kecil sehingga dapat menembus kulit dengan gaya ringan." },
+            { text: "Bantalan rel kereta api dibuat lebar dari kayu/beton.", ans: "Kecil", exp: "Memperkecil tekanan kereta api yang sangat berat ke tanah di bawahnya." }
+        ];
+        let clsChoices = new Array(8).fill(null);
+
+        function renderClsGame() {
+            let right = 0, done = 0;
+            document.getElementById('cls-game-grid').innerHTML = clsGameData.map((c, i) => {
+                const picked = clsChoices[i];
+                const isDone = picked !== null;
+                const isOk = picked === c.ans;
+                if (isDone) done++;
+                if (isOk) right++;
+                return `
+                    <div class="case-card ${isDone ? (isOk ? 'ok' : 'bad') : ''}">
+                        <strong style="font-size:0.88rem; color:var(--navy-900);">${i + 1}. ${c.text}</strong>
+                        <div class="cls-btn-row">
+                            <button class="cls-btn ${isDone ? (c.ans === 'Besar' ? 'picked-ok' : (picked === 'Besar' ? 'picked-bad' : '')) : ''}" onclick="pickCls(${i}, 'Besar')" ${isDone ? 'disabled' : ''}>🔺 Memperbesar Tekanan</button>
+                            <button class="cls-btn ${isDone ? (c.ans === 'Kecil' ? 'picked-ok' : (picked === 'Kecil' ? 'picked-bad' : '')) : ''}" onclick="pickCls(${i}, 'Kecil')" ${isDone ? 'disabled' : ''}>🔻 Memperkecil Tekanan</button>
+                        </div>
+                        ${isDone ? `<p style="font-size:0.78rem; font-weight:600; color:${isOk ? '#064e3b' : '#991b1b'}; background:rgba(255,255,255,0.85); padding:0.4rem 0.6rem; border-radius:8px;">${isOk ? '✅ Tepat!' : `❌ Kurang tepat.`} ${c.exp}</p>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cls-score-lbl').textContent = `${right} / 8 benar`;
+            document.getElementById('cls-done-lbl').textContent = `(Terjawab: ${done} dari 8)`;
+        }
+
+        function pickCls(i, val) { clsChoices[i] = val; renderClsGame(); }
+        function resetClsGame() { clsChoices = new Array(8).fill(null); renderClsGame(); }
+
+        /* =========================================================================
+           5. TAB 3 - 5 CONTOH SOAL & PEMBAHASAN (HOTS)
+           ========================================================================= */
+        const examplesData = [
+            {
+                num: 1,
+                topic: "Tekanan Balok dari Massa & Ukuran cm",
+                q: "Sebuah balok kayu bermassa 6 kg diletakkan di atas lantai dengan bidang alas berukuran panjang 50 cm dan lebar 20 cm. Jika g = 10 m/s², hitunglah tekanan balok tersebut terhadap lantai!",
+                diketahui: "m = 6 kg, g = 10 m/s², p = 50 cm = 0,5 m, l = 20 cm = 0,2 m.",
+                ditanya: "Tekanan balok (P).",
+                rumus: "F = m × g, A = p × l, dan P = F / A.",
+                langkah: "• F = 6 × 10 = 60 N\n• A = 0,5 × 0,2 = 0,1 m²\n• P = 60 / 0,1 = 600 Pa (atau 600 N/m²).",
+                akhir: "600 Pa (0,6 kPa)"
+            },
+            {
+                num: 2,
+                topic: "Tekanan Maksimum (P_max) & Minimum (P_min)",
+                q: "Sebuah batu bata memiliki berat 20 N dengan ukuran panjang 20 cm, lebar 10 cm, dan tinggi 5 cm. Tentukan tekanan maksimum dan tekanan minimum yang dapat diberikan batu bata tersebut pada lantai!",
+                diketahui: "F = w = 20 N, p = 20 cm, l = 10 cm, t = 5 cm.",
+                ditanya: "P_max dan P_min.",
+                rumus: "P_max = F / A_min dan P_min = F / A_max (1 m² = 10.000 cm²).",
+                langkah: "• A_min (l × t) = 10 × 5 = 50 cm² = 0,005 m² → P_max = 20 / 0,005 = 4.000 Pa.\n• A_max (p × l) = 20 × 10 = 200 cm² = 0,02 m² → P_min = 20 / 0,02 = 1.000 Pa.",
+                akhir: "P_max = 4.000 Pa dan P_min = 1.000 Pa"
+            },
+            {
+                num: 3,
+                topic: "Menghitung Gaya Tekan dari Tekanan & Luas",
+                q: "Sebuah benda memberikan tekanan sebesar 2.500 Pa pada permukaan seluas 0,04 m². Berapakah besar gaya tekan yang diberikan benda tersebut?",
+                diketahui: "P = 2.500 Pa, A = 0,04 m².",
+                ditanya: "Gaya tekan (F).",
+                rumus: "F = P × A.",
+                langkah: "• F = 2.500 × 0,04\n• F = 100 N.",
+                akhir: "100 N"
+            },
+            {
+                num: 4,
+                topic: "Tekanan Meja Berkaki 4",
+                q: "Sebuah meja bermassa 24 kg memiliki 4 buah kaki yang masing-masing luas penampangnya 30 cm². Jika g = 10 m/s², tentukan tekanan meja terhadap lantai!",
+                diketahui: "m = 24 kg, g = 10 m/s², n = 4 kaki, A_kaki = 30 cm².",
+                ditanya: "Tekanan meja terhadap lantai (P).",
+                rumus: "F = m × g, A_total = 4 × A_kaki, P = F / A_total.",
+                langkah: "• F = 24 × 10 = 240 N\n• A_total = 4 × 30 = 120 cm² = 0,012 m²\n• P = 240 / 0,012 = 20.000 Pa (20 kPa).",
+                akhir: "20.000 Pa (20 kPa)"
+            },
+            {
+                num: 5,
+                topic: "Perbandingan Tekanan Dua Benda",
+                q: "Benda A memiliki berat 400 N dan luas alas 0,2 m². Benda B memiliki berat 600 N dan luas alas 0,5 m². Manakah benda yang memberikan tekanan lebih besar terhadap tanah?",
+                diketahui: "F_A = 400 N, A_A = 0,2 m²; F_B = 600 N, A_B = 0,5 m².",
+                ditanya: "Benda dengan tekanan lebih besar.",
+                rumus: "P = F / A.",
+                langkah: "• P_A = 400 / 0,2 = 2.000 Pa\n• P_B = 600 / 0,5 = 1.200 Pa\n• Terlihat bahwa P_A > P_B.",
+                akhir: "Benda A memberikan tekanan lebih besar (2.000 Pa > 1.200 Pa)"
+            }
+        ];
+
+        function renderExamples() {
+            document.getElementById('examples-container').innerHTML = examplesData.map((ex, idx) => `
+                <div class="ex-card">
+                    <div class="ex-head">
+                        <span class="ex-num">Contoh Soal HOTS #${ex.num}</span>
+                        <span class="ex-topic">${ex.topic}</span>
+                    </div>
+                    <p class="ex-q-text">${ex.q}</p>
+                    <button class="btn-sol" id="btn-sol-${idx}" onclick="toggleExample(${idx})">👁️ Tampilkan Pembahasan</button>
+                    <div class="ex-sol-box" id="sol-box-${idx}">
+                        <div class="sol-step"><span class="sol-lbl">Diketahui:</span> ${ex.diketahui}</div>
+                        <div class="sol-step"><span class="sol-lbl">Ditanya:</span> ${ex.ditanya}</div>
+                        <div class="sol-step"><span class="sol-lbl">Rumus / Konsep:</span> ${ex.rumus}</div>
+                        <div class="sol-step"><span class="sol-lbl">Langkah Penyelesaian:</span>\n${ex.langkah}</div>
+                        <div class="sol-step"><span class="sol-lbl">Kesimpulan Jawaban:</span><br><span class="final-ans-pill">${ex.akhir}</span></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleExample(idx) {
+            const box = document.getElementById(`sol-box-${idx}`);
+            const btn = document.getElementById(`btn-sol-${idx}`);
+            box.classList.toggle('open');
+            btn.textContent = box.classList.contains('open') ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+        }
+
+        let allExOpen = false;
+        function toggleAllExamples() {
+            allExOpen = !allExOpen;
+            document.getElementById('btn-toggle-all-ex').textContent = allExOpen ? 'Tutup Semua Pembahasan' : 'Buka Semua Pembahasan';
+            examplesData.forEach((_, idx) => {
+                document.getElementById(`sol-box-${idx}`).classList.toggle('open', allExOpen);
+                document.getElementById(`btn-sol-${idx}`).textContent = allExOpen ? '🙈 Sembunyikan Pembahasan' : '👁️ Tampilkan Pembahasan';
+            });
+        }
+
+        /* =========================================================================
+           6. TAB 4 - LATIHAN SOAL EVALUASI (15 BUTIR PILIHAN GANDA)
+           ========================================================================= */
+        const originalQuizData = [
+            { id: 1, q: "Rumus yang tepat untuk menghitung besar tekanan zat padat adalah...", opts: ["P = F × A", "P = F / A", "P = A / F", "P = m / A"], ans: 1, exp: "Tekanan (P) adalah gaya tekan (F) dibagi luas bidang tekan (A)." },
+            { id: 2, q: "Satuan tekanan dalam Sistem Internasional (SI) adalah...", opts: ["Newton (N)", "Pascal (Pa) atau N/m²", "Joule (J)", "Kilogram (kg)"], ans: 1, exp: "1 Pascal (Pa) setara dengan 1 N/m²." },
+            { id: 3, q: "Sebuah gaya sebesar 120 N bekerja tegak lurus pada bidang seluas 0,4 m². Besar tekanan yang dihasilkan adalah...", opts: ["48 Pa", "300 Pa", "480 Pa", "3.000 Pa"], ans: 1, exp: "P = F / A = 120 / 0,4 = 300 Pa." },
+            { id: 4, q: "Hasil konversi luas 250 cm² ke dalam satuan m² adalah...", opts: ["2,5 m²", "0,25 m²", "0,025 m²", "0,0025 m²"], ans: 2, exp: "250 cm² dibagi 10.000 = 0,025 m²." },
+            {
+                id: 5,
+                q: "Perhatikan balok di bawah ini! Balok bermassa 4 kg (g = 10 m/s²) diletakkan seperti pada gambar. Besar tekanan balok terhadap lantai adalah...",
+                svg: `<svg viewBox="0 0 280 95" width="250" height="86">
+                        <rect x="75" y="18" width="130" height="48" fill="#2563eb" stroke="#93c5fd" stroke-width="2"/>
+                        <text x="140" y="46" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">m = 4 kg</text>
+                        <line x1="40" y1="68" x2="240" y2="68" stroke="#fde68a" stroke-width="2.5"/>
+                        <text x="140" y="84" text-anchor="middle" fill="#fde68a" font-size="9.5">Alas: p = 40 cm, l = 20 cm</text>
+                      </svg>`,
+                opts: ["50 Pa", "500 Pa", "800 Pa", "2.000 Pa"],
+                ans: 1,
+                exp: "F = 4×10 = 40 N; A = 0,4×0,2 = 0,08 m²; P = 40 / 0,08 = 500 Pa."
+            },
+            { id: 6, q: "Untuk memperoleh tekanan MAKSIMUM dari sebuah balok padat, balok tersebut harus diletakkan pada...", opts: ["Sisi yang luas permukaannya paling besar", "Sisi yang luas permukaannya paling kecil", "Sisi mana saja karena tekanan selalu sama", "Posisi miring di udara"], ans: 1, exp: "Karena P berbanding terbalik dengan A, A terkecil menghasilkan P terbesar." },
+            { id: 7, q: "Sebuah benda memberikan tekanan 1.500 Pa pada permukaan seluas 0,02 m². Gaya tekan yang diberikan benda tersebut adalah...", opts: ["15 N", "30 N", "75 N", "300 N"], ans: 1, exp: "F = P × A = 1.500 × 0,02 = 30 N." },
+            { id: 8, q: "Besar tekanan 4,5 kPa jika dikonversikan ke dalam Pascal (Pa) adalah...", opts: ["45 Pa", "450 Pa", "4.500 Pa", "45.000 Pa"], ans: 2, exp: "1 kPa = 1.000 Pa, sehingga 4,5 kPa = 4.500 Pa." },
+            {
+                id: 9,
+                q: "Empat buah balok identik masing-masing memiliki berat 20 N. Posisi manakah yang memberikan tekanan PALING KECIL terhadap lantai?",
+                svg: `<svg viewBox="0 0 320 75" width="290" height="68">
+                        <rect x="20" y="25" width="75" height="30" fill="#10b981" stroke="#a7f3d0"/><text x="57" y="44" text-anchor="middle" fill="#0f172a" font-size="9" font-weight="bold">Posisi 1</text>
+                        <rect x="130" y="10" width="32" height="45" fill="#d97706" stroke="#fde68a"/><text x="146" y="36" text-anchor="middle" fill="#0f172a" font-size="8" font-weight="bold">P2</text>
+                        <rect x="210" y="18" width="55" height="37" fill="#2563eb" stroke="#93c5fd"/><text x="237" y="40" text-anchor="middle" fill="#fff" font-size="9" font-weight="bold">Posisi 3</text>
+                        <line x1="10" y1="57" x2="310" y2="57" stroke="#fde68a" stroke-width="2"/>
+                      </svg>`,
+                opts: ["Posisi 1 (luas alas terbesar)", "Posisi 2 (berdiri tegak)", "Posisi 3 (luas alas sedang)", "Semua sama besar"],
+                ans: 0,
+                exp: "Posisi 1 memiliki luas bidang tekan paling besar sehingga tekanannya paling kecil."
+            },
+            { id: 10, q: "Berikut ini merupakan contoh penerapan untuk MEMPERKECIL tekanan dalam kehidupan sehari-hari, KECUALI...", opts: ["Kaki bebek berselaput", "Roda tank yang lebar", "Mata pisau diasah tajam", "Pondasi rumah dibuat lebar"], ans: 2, exp: "Mata pisau diasah tajam bertujuan memperkecil luas sentuh agar memperbesar tekanan." },
+            { id: 11, q: "Sebuah meja bermassa 20 kg (g = 10 m/s²) memiliki 4 kaki dengan luas masing-masing kaki 50 cm². Besar tekanan meja pada lantai adalah...", opts: ["1.000 Pa", "4.000 Pa", "10.000 Pa", "40.000 Pa"], ans: 2, exp: "F = 200 N; A_total = 4×50 = 200 cm² = 0,02 m²; P = 200 / 0,02 = 10.000 Pa." },
+            { id: 12, q: "Dua balok ditumpuk: balok atas bermassa 3 kg dan balok bawah bermassa 5 kg (g = 10 m/s²). Jika luas alas balok bawah 0,2 m², tekanan total pada lantai adalah...", opts: ["150 Pa", "250 Pa", "400 Pa", "800 Pa"], ans: 2, exp: "F_total = (3+5)×10 = 80 N; P = 80 / 0,2 = 400 Pa." },
+            { id: 13, q: "Jika gaya tekan diperbesar menjadi 2 kali lipat sedangkan luas bidang tekan tetap, maka tekanannya akan menjadi...", opts: ["½ kali semula", "Tetap sama", "2 kali semula", "4 kali semula"], ans: 2, exp: "Tekanan berbanding lurus (sebanding) dengan gaya tekan F." },
+            { id: 14, q: "Mengapa sepatu salju dibuat lebar?", opts: ["Agar kaki terasa lebih berat", "Agar tekanan ke salju berkurang sehingga tidak terperosok", "Agar gaya berat manusia berkurang", "Agar mudah menembus es"], ans: 1, exp: "Luas permukaan sepatu yang lebar memperkecil tekanan ke salju." },
+            { id: 15, q: "Sebuah balok kayu memberikan tekanan 800 Pa dengan gaya tekan 200 N. Luas bidang tekan balok tersebut adalah...", opts: ["0,25 m²", "0,4 m²", "2,5 m²", "4 m²"], ans: 0, exp: "A = F / P = 200 / 800 = 0,25 m²." }
+        ];
+
+        let quizData = JSON.parse(JSON.stringify(originalQuizData));
+        let userChoices = new Array(15).fill(null);
+        let quizGraded = false;
+
+        function shuffleQuiz() {
+            const cloned = JSON.parse(JSON.stringify(originalQuizData));
+            for (let i = cloned.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+            }
+            quizData = cloned;
+            resetQuiz(true);
+        }
+
+        function renderJumpBar() {
+            const dots = quizData.map((q, idx) => {
+                let cls = 'q-dot';
+                if (!quizGraded) { if (userChoices[idx] !== null) cls += ' answered'; }
+                else { cls += userChoices[idx] === q.ans ? ' ok' : ' bad'; }
+                return `<button class="${cls}" onclick="jumpToQ(${idx})">${idx + 1}</button>`;
+            }).join('');
+            document.getElementById('q-jump-bar').innerHTML = `
+                <div class="q-dots-wrap"><span style="font-size:0.78rem; font-weight:700; color:#475569; margin-right:0.25rem;">Nomor:</span>${dots}</div>
+                <button class="btn-shuffle" onclick="shuffleQuiz()">🔀 Acak Urutan Soal</button>
+            `;
+        }
+
+        function jumpToQ(idx) {
+            const el = document.getElementById(`quiz-item-${idx}`);
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderQuiz() {
+            const letters = ['A', 'B', 'C', 'D'];
+            document.getElementById('quiz-list-container').innerHTML = quizData.map((item, qIdx) => {
+                const chosen = userChoices[qIdx];
+                return `
+                    <div class="quiz-card" id="quiz-item-${qIdx}">
+                        <div class="quiz-top">
+                            <div class="quiz-num-label"><span>${qIdx + 1}</span> Soal Nomor ${qIdx + 1}</div>
+                            ${chosen !== null && !quizGraded ? '<span style="font-size:0.74rem; font-weight:700; color:#059669;">✓ Terpilih</span>' : ''}
+                        </div>
+                        <p class="quiz-q">${item.q}</p>
+                        ${item.svg ? `<div class="quiz-svg-wrap">${item.svg}</div>` : ''}
+                        <div class="opts-col">
+                            ${item.opts.map((optStr, oIdx) => {
+                                let cls = 'opt-btn', badge = '';
+                                if (!quizGraded) { if (chosen === oIdx) cls += ' selected'; }
+                                else {
+                                    if (oIdx === item.ans) { cls += ' correct'; badge = '✅ Kunci'; }
+                                    else if (chosen === oIdx) { cls += ' wrong'; badge = '❌ Salah'; }
+                                }
+                                return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx})" ${quizGraded ? 'disabled' : ''}>
+                                    <span class="opt-left"><span class="opt-letter">${letters[oIdx]}</span><span>${optStr}</span></span>
+                                    ${badge ? `<span style="font-size:0.78rem; font-weight:800;">${badge}</span>` : ''}
+                                </button>`;
+                            }).join('')}
+                        </div>
+                        ${quizGraded ? `<div class="quiz-exp ${chosen === item.ans ? 'is-ok' : ''}">
+                            <strong>${chosen === item.ans ? '🎉 Benar!' : (chosen === null ? `⚠️ Kosong • Kunci: ${letters[item.ans]}` : `💡 Kunci: ${letters[item.ans]} • Pembahasan:`)}</strong> ${item.exp}
+                        </div>` : ''}
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('quiz-progress-lbl').textContent = `${userChoices.filter(x => x !== null).length} / 15`;
+            renderJumpBar();
+        }
+
+        function pickOption(qIdx, oIdx) { if (!quizGraded) { userChoices[qIdx] = oIdx; renderQuiz(); } }
+
+        function gradeQuiz() {
+            quizGraded = true;
+            let right = 0, blank = 0;
+            quizData.forEach((item, idx) => {
+                if (userChoices[idx] === null) blank++;
+                else if (userChoices[idx] === item.ans) right++;
+            });
+            const wrong = 15 - right - blank;
+            const score = Math.round((right / 15) * 100);
+            const nama = document.getElementById('siswa-nama').value.trim() || 'Siswa Kelas IX';
+            const kelas = document.getElementById('siswa-kelas').value || '-';
+            const absen = document.getElementById('siswa-absen').value.trim() || '-';
+            let pred = '🧭 Predikat: Perlu Bimbingan';
+            if (score >= 85) pred = '🏆 Predikat: Sangat Baik';
+            else if (score >= 70) pred = '🌟 Predikat: Baik';
+            else if (score >= 55) pred = '📘 Predikat: Cukup';
+
+            document.getElementById('result-score').textContent = score;
+            document.getElementById('result-predikat').textContent = pred;
+            document.getElementById('result-student').textContent = `Nama: ${nama} | Kelas: ${kelas} | No. Absen: ${absen}`;
+            document.getElementById('result-stats').textContent = `✅ Benar: ${right}  •  ❌ Salah: ${wrong}  •  ⚠️ Kosong: ${blank}`;
+            document.getElementById('result-banner').classList.add('show');
+            document.getElementById('btn-submit-eval').disabled = true;
+            renderQuiz();
+            document.getElementById('result-banner').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function resetQuiz(keepShuffled) {
+            if (!keepShuffled) quizData = JSON.parse(JSON.stringify(originalQuizData));
+            userChoices = new Array(15).fill(null);
+            quizGraded = false;
+            document.getElementById('result-banner').classList.remove('show');
+            document.getElementById('btn-submit-eval').disabled = false;
+            renderQuiz();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderAccordion();
+            updateSpongeLab();
+            renderClsGame();
+            renderExamples();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
